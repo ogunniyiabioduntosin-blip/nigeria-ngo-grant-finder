@@ -44,6 +44,8 @@ for (const item of items) {
       }
     } else if (item.id === "tydf-discretionary") {
       item.status = /click to apply for our discretionary grant/i.test(text) ? "rolling" : "watchlist";
+    } else if (item.id === "eu-wasop3-west-africa-2026") {
+      item.status = item.deadlineAt && new Date(item.deadlineAt).getTime() < Date.now() ? "closed" : "open";
     } else {
       // SGP Nigeria publishes programme rules but no dated open call on this page.
       item.status = "watchlist";
@@ -56,6 +58,5 @@ for (const item of items) {
   }
 }
 
-fs.writeFileSync(file, JSON.stringify(items, null, 2) + "
-");
+fs.writeFileSync(file, JSON.stringify(items, null, 2) + "\n");
 console.log("Updated " + items.length + " Nigeria-eligible opportunity records at " + checkedAt);
