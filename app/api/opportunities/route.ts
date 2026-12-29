@@ -16,7 +16,8 @@ const seed: Opportunity[] = seedData as Opportunity[];
 const sources = [
  {id:"nyff",url:"https://nigeriayouthfund.org/yldf/",match:"Nigeria Youth Futures Fund"},
  {id:"tydf",url:"https://tydanjumafoundation.org/grantmaking/discretionary-grants/",match:"TY Danjuma Foundation"},
- {id:"sgp",url:"https://sgpnigeria.org/sgp-grants/",match:"GEF Small Grants Programme Nigeria"},\n {id:"wasop3",url:"https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en",match:"EU WASOP3 West Africa"}
+ {id:"sgp",url:"https://sgpnigeria.org/sgp-grants/",match:"GEF Small Grants Programme Nigeria"},
+ {id:"wasop3",url:"https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en",match:"EU WASOP3 West Africa"}
 ];
 async function checkSource(url:string) {
  try {
@@ -44,7 +45,8 @@ export async function GET() {
     else status="watchlist";
    }
    if(item.id==="tydf-discretionary" && /click to apply for our discretionary grant/i.test(check.text)) status="rolling";
-   if(item.id==="sgp-nigeria-planning") status="watchlist";\n   if(item.id==="eu-wasop3-west-africa-2026" && item.deadlineAt) status=new Date(item.deadlineAt).getTime()<Date.now()?"closed":"open";
+   if(item.id==="sgp-nigeria-planning") status="watchlist";
+   if(item.id==="eu-wasop3-west-africa-2026" && item.deadlineAt) status=new Date(item.deadlineAt).getTime()<Date.now()?"closed":"open";
   }
   return {...item,status,lastChecked:checkedAt,sourceReachable:check?.ok??false,evidenceNote:check?.ok?evidenceNote:evidenceNote+" The source could not be reached during this refresh; the previous verified status is retained and should be checked manually."};
  });
