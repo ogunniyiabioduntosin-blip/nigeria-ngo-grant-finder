@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import { ExternalLink, FlaskConical, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark } from "lucide-react";
+import { ArrowLeft, ExternalLink, FlaskConical, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark } from "lucide-react";
 
 type Item = {id:string; title:string; funder:string; type:string; sector:string[]; applicant:string; geography:string; status:"open"|"rolling"|"closed"|"watchlist"; amount:string; deadline:string; eligibility:string; summary:string; url:string; source:string; checked:string;};
 const ITEMS:Item[] = [
