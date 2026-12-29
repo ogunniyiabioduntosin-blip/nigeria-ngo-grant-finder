@@ -1,6 +1,12 @@
 name: Refresh Nigeria grant opportunities
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-opportunities.yml"
+      - "scripts/refresh-opportunities.mjs"
+      - "data/opportunities.json"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
