@@ -7,7 +7,8 @@ const checkedAt = new Date().toISOString();
 const sources = {
   "nyff-yldf-2026": "https://nigeriayouthfund.org/yldf/",
   "tydf-discretionary": "https://tydanjumafoundation.org/grantmaking/discretionary-grants/",
-  "sgp-nigeria-planning": "https://sgpnigeria.org/sgp-grants/",\n  "eu-wasop3-west-africa-2026": "https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en"
+  "sgp-nigeria-planning": "https://sgpnigeria.org/sgp-grants/",
+  "eu-wasop3-west-africa-2026": "https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en"
 };
 
 function plainText(html) {
@@ -55,5 +56,6 @@ for (const item of items) {
   }
 }
 
-fs.writeFileSync(file, JSON.stringify(items, null, 2) + "\n");
+fs.writeFileSync(file, JSON.stringify(items, null, 2) + "
+");
 console.log("Updated " + items.length + " Nigeria-eligible opportunity records at " + checkedAt);
