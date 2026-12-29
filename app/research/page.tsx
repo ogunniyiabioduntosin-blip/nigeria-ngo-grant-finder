@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import { Search, ArrowLeft, ExternalLink, FlaskConical, ClipboardList, Leaf, HeartPulse } from "lucide-react";
+import { ExternalLink, FlaskConical, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark } from "lucide-react";
 
 type Item = {id:string; title:string; funder:string; type:string; sector:string[]; applicant:string; geography:string; status:"open"|"rolling"|"closed"|"watchlist"; amount:string; deadline:string; eligibility:string; summary:string; url:string; source:string; checked:string;};
 const ITEMS:Item[] = [
@@ -16,7 +16,7 @@ export default function ResearchFundingPage(){
  const [query,setQuery]=useState(""); const [sector,setSector]=useState("all"); const [kind,setKind]=useState("all"); const [funder,setFunder]=useState("all"); const [status,setStatus]=useState("all"); const [expanded,setExpanded]=useState<string|null>(null);
  const filtered=useMemo(()=>ITEMS.filter(x=>(status==="all"||x.status===status)&&(sector==="all"||x.sector.some(s=>s.toLowerCase()===sector))&&(kind==="all"||x.type===kind)&&(funder==="all"||x.funder===funder)&&[x.title,x.funder,x.summary,x.applicant,x.geography,x.sector.join(" ")].join(" ").toLowerCase().includes(query.toLowerCase())),[query,sector,kind,funder,status]);
  const stats={open:ITEMS.filter(x=>x.status==="open").length,closed:ITEMS.filter(x=>x.status==="closed").length,watch:ITEMS.filter(x=>x.status==="watchlist").length};
- return <main style={{minHeight:"100vh",background:"#f5f7fb",color:"#17243a",fontFamily:"Arial,sans-serif",padding:"28px clamp(16px,4vw,56px)"}}>
+ return <div className="shell"><aside className="sidebar"><a href="/" className="brand" style={{textDecoration:"none"}}><div className="brandmark">NG</div><span>NGO GRANT FINDER</span></a><div className="navlabel">WORKSPACE</div><nav className="nav"><a href="/" style={sideLink}><LayoutDashboard size={16}/><span>Overview & NGO Grants</span></a><a href="/#feed" style={sideLink}><FileSearch size={16}/><span>Live opportunity feed</span></a><a href="/#sources" style={sideLink}><Globe2 size={16}/><span>Funding sources</span></a><a href="/#funders" style={sideLink}><Building2 size={16}/><span>Funder watchlist</span></a><a href="/#saved" style={sideLink}><Bookmark size={16}/><span>Saved opportunities</span></a><a href="/research" className="active" style={sideLink}><FlaskConical size={16}/><span>Research Funding Finder</span></a></nav><div className="sidefoot">Funding discovery workspace.<br/>For Nigerian and African researchers and nonprofits.</div></aside><main className="main" style={{minHeight:"100vh",background:"#f5f7fb",color:"#17243a",fontFamily:"Arial,sans-serif",padding:"28px clamp(16px,4vw,56px)"}}>
  <div style={{maxWidth:1180,margin:"0 auto"}}>
  <a href="/" style={{display:"inline-flex",alignItems:"center",gap:8,color:"#3158a5",textDecoration:"none",fontWeight:700,marginBottom:24}}><ArrowLeft size={16}/> Back to NGO Grant Finder</a>
  <div style={{display:"flex",alignItems:"center",gap:12,color:"#3158a5",fontWeight:700,fontSize:12,letterSpacing:1.5,textTransform:"uppercase"}}><FlaskConical size={18}/> Research funding intelligence</div>
@@ -42,6 +42,7 @@ export default function ResearchFundingPage(){
  </article>)}</div>}
  <div style={{marginTop:22,padding:16,background:"#eef4ff",borderRadius:12,fontSize:13,color:"#3f5579",lineHeight:1.6}}><b>Verification rule:</b> “Open” is reserved for a call with a verified, unexpired application window. Closed calls are retained as historical references. Survey, baseline, evaluation and consultancy opportunities are included only where an individual consultant can apply or the notice expressly permits individual bids. Listings requiring an incorporated firm or organisation are excluded from the individual-consultant results. Always confirm the full notice, institutional affiliation and research-ethics requirements before applying.</div>
  <div style={{fontSize:12,color:"#8490a2",marginTop:20}}>Research Funding Finder · Individual researcher and consultant register · Checked 29 December 2026</div>
- </div></main>;
+ </div></main></div>;
 }
+const sideLink:CSSProperties={display:"flex",alignItems:"center",gap:10,padding:"11px 12px",margin:"4px 0",borderRadius:9,color:"#c6d2e4",textDecoration:"none",fontSize:13,fontWeight:650};
 const field:CSSProperties={display:"block",width:"100%",boxSizing:"border-box",marginTop:6,padding:"11px 12px",border:"1px solid #dbe3ee",borderRadius:8,background:"#fff",fontSize:14,color:"#17243a"};
