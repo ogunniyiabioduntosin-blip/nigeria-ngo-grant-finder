@@ -7,7 +7,7 @@ const checkedAt = new Date().toISOString();
 const sources = {
   "nyff-yldf-2026": "https://nigeriayouthfund.org/yldf/",
   "tydf-discretionary": "https://tydanjumafoundation.org/grantmaking/discretionary-grants/",
-  "sgp-nigeria-planning": "https://sgpnigeria.org/sgp-grants/"
+  "sgp-nigeria-planning": "https://sgpnigeria.org/sgp-grants/",\n  "eu-wasop3-west-africa-2026": "https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en"
 };
 
 function plainText(html) {
