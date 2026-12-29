@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import { Search, ArrowLeft, ExternalLink, FlaskConical, ClipboardList, Leaf, HeartPulse } from "lucide-react";
 
 type Item = {id:string; title:string; funder:string; type:string; sector:string[]; applicant:string; geography:string; status:"open"|"rolling"|"closed"|"watchlist"; amount:string; deadline:string; eligibility:string; summary:string; url:string; source:string; checked:string;};
@@ -43,4 +44,4 @@ export default function ResearchFundingPage(){
  <div style={{fontSize:12,color:"#8490a2",marginTop:20}}>Research Funding Finder · Initial curated register · Checked 29 December 2026</div>
  </div></main>;
 }
-const field:React.CSSProperties={display:"block",width:"100%",boxSizing:"border-box",marginTop:6,padding:"11px 12px",border:"1px solid #dbe3ee",borderRadius:8,background:"#fff",fontSize:14,color:"#17243a"};
+const field:CSSProperties={display:"block",width:"100%",boxSizing:"border-box",marginTop:6,padding:"11px 12px",border:"1px solid #dbe3ee",borderRadius:8,background:"#fff",fontSize:14,color:"#17243a"};
