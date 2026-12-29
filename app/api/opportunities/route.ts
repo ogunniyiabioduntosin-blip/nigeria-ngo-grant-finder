@@ -17,7 +17,7 @@ const sources = [
  {id:"nyff",url:"https://nigeriayouthfund.org/yldf/",match:"Nigeria Youth Futures Fund"},
  {id:"tydf",url:"https://tydanjumafoundation.org/grantmaking/discretionary-grants/",match:"TY Danjuma Foundation"},
  {id:"sgp",url:"https://sgpnigeria.org/sgp-grants/",match:"GEF Small Grants Programme Nigeria"},
- {id:"wasop3",url:"https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en",match:"EU WASOP3 West Africa"}
+ {id:"eu-wasop3",url:"https://www.eeas.europa.eu/delegations/nigeria/call-proposals-support-initiatives-conservation-restoration-and-resilience-marine-and-coastal_en",match:"EU WASOP3 West Africa"}
 ];
 async function checkSource(url:string) {
  try {
