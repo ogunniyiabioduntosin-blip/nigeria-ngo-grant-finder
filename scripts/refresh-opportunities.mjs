@@ -12,12 +12,12 @@ const sources = {
 
 function plainText(html) {
   return html
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
 }
 
 for (const item of items) {
@@ -34,7 +34,7 @@ for (const item of items) {
     item.lastChecked = checkedAt;
 
     if (item.id === "nyff-yldf-2026") {
-      if (/applications?\\s+(are\\s+)?closed|call\\s+closed|deadline\\s+has\\s+passed/i.test(text)) {
+      if (/applications?\s+(are\s+)?closed|call\s+closed|deadline\s+has\s+passed/i.test(text)) {
         item.status = "closed";
       } else if (/APPLY NOW/i.test(text) && /2026/i.test(text)) {
         item.status = "open";
@@ -55,5 +55,5 @@ for (const item of items) {
   }
 }
 
-fs.writeFileSync(file, JSON.stringify(items, null, 2) + "\\n");
+fs.writeFileSync(file, JSON.stringify(items, null, 2) + "\n");
 console.log("Updated " + items.length + " Nigeria-eligible opportunity records at " + checkedAt);
