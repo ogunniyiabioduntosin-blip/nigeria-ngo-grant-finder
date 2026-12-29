@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ArrowLeft, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark, FlaskConical, BriefcaseBusiness, ExternalLink, MapPin, CalendarDays, Clock3, Search, SlidersHorizontal } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowLeft, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark, FlaskConical, BriefcaseBusiness, ExternalLink } from "lucide-react";
 
 type Job = {
  id:string; title:string; employer:string; location:string; states:string[]; type:string; workMode:string;
@@ -40,8 +41,8 @@ const JOBS:Job[] = [
   notes:"The employer's career listing is the application route. A third-party job board displayed 2 January 2027 as a listing date, but the employer notice does not state a closing date. Treat the vacancy as requiring immediate status confirmation on Jhpiego's portal."
  }
 ];
-const navStyle:React.CSSProperties={display:"flex",alignItems:"center",gap:10,padding:"11px 12px",margin:"4px 0",borderRadius:9,color:"#c6d2e4",textDecoration:"none",fontSize:13,fontWeight:650};
-const field:React.CSSProperties={width:"100%",boxSizing:"border-box",marginTop:6,padding:"11px 12px",border:"1px solid #dbe3ee",borderRadius:8,background:"#fff",fontSize:13,color:"#17243a"};
+const navStyle:CSSProperties={display:"flex",alignItems:"center",gap:10,padding:"11px 12px",margin:"4px 0",borderRadius:9,color:"#c6d2e4",textDecoration:"none",fontSize:13,fontWeight:650};
+const field:CSSProperties={width:"100%",boxSizing:"border-box",marginTop:6,padding:"11px 12px",border:"1px solid #dbe3ee",borderRadius:8,background:"#fff",fontSize:13,color:"#17243a"};
 export default function NgoJobsPage(){
  const [query,setQuery]=useState(""); const [state,setState]=useState("all"); const [role,setRole]=useState("all"); const [status,setStatus]=useState("active"); const [expanded,setExpanded]=useState<string|null>(null);
  const filtered=useMemo(()=>JOBS.filter(j=>(status==="all"||(status==="active"?(j.status==="open"||j.status==="urgent"||j.status==="verify"):j.status===status))&&(state==="all"||j.states.includes(state))&&(role==="all"||j.type===role)&&[j.title,j.employer,j.location,j.summary,j.skills.join(" "),j.type].join(" ").toLowerCase().includes(query.toLowerCase())),[query,state,role,status]);
