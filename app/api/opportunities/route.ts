@@ -40,6 +40,7 @@ async function checkSource(url:string) {
 export async function GET() {
  const checks=await Promise.all(sources.map(s=>checkSource(s.url)));
  const checkedAt=new Date().toISOString();
+ const seed=await loadSeed();
  const items=seed.map((item)=>{
   const idx=sources.findIndex(s=>item.id.startsWith(s.id));
   const check=checks[idx];
