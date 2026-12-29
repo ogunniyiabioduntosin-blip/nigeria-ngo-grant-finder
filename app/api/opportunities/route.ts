@@ -11,7 +11,7 @@ type Opportunity = {
  requirements:string[]; applicationUrl:string; sourceUrl:string; contact:string; evidenceNote:string; lastChecked:string; sourceReachable?:boolean|null;
 };
 
-const seed: Opportunity[] = seedData as Opportunity[];
+async function loadSeed(): Promise<Opportunity[]> {\n try {\n  const response = await fetch("https://raw.githubusercontent.com/ogunniyiabioduntosin-blip/nigeria-ngo-grant-finder/main/data/opportunities.json", { cache: "no-store", signal: AbortSignal.timeout(7000) });\n  if (response.ok) {\n   const latest = await response.json();\n   if (Array.isArray(latest)) return latest as Opportunity[];\n  }\n } catch { /* use the build-time registry if GitHub is temporarily unavailable */ }\n return seedData as Opportunity[];\n}
 
 const sources = [
  {id:"nyff",url:"https://nigeriayouthfund.org/yldf/",match:"Nigeria Youth Futures Fund"},
