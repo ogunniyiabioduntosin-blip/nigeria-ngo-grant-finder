@@ -122,8 +122,30 @@ export default function AccountPage() {
         <label style={label}>Team password<input required minLength={12} autoComplete="current-password" type="password" value={password} onChange={e=>setPassword(e.target.value)} style={field} placeholder="Enter the shared team password"/></label>
         <button disabled={busy} style={button}>{busy?"Checking password…":"Open team workspace"}</button>
         <small style={{color:"#69778a",display:"block",marginTop:12}}>If you do not have the team password, contact the workspace administrator.</small>
-      </form> : <>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:18}}>
+      </form> : <div className="account-layout">
+        <aside className="account-sidebar">
+          <Link href="/" className="account-brand"><span className="account-brand-mark">N</span><span>NGO GRANT FINDER<small>TEAM WORKSPACE</small></span></Link>
+          <div className="account-nav-label">WORKSPACE MENU</div>
+          <nav className="account-nav" aria-label="Account navigation">
+            <a className="active" href="#workspace-top"><span>⌂</span> Overview</a>
+            <a href="#organisation-profile"><span>▣</span> Organisation profile</a>
+            <a href="#save-opportunity"><span>☆</span> Save a grant</a>
+            <a href="#saved-opportunities"><span>▤</span> Saved grants</a>
+            <a href="#application-tracker"><span>↗</span> Applications tracker</a>
+            <a href="#document-storage"><span>▧</span> Documents</a>
+          </nav>
+          <div className="account-nav-label account-explore-label">EXPLORE</div>
+          <nav className="account-nav" aria-label="Grant Finder sections">
+            <Link href="/"><span>⌕</span> Funding opportunities</Link>
+            <Link href="/research"><span>⌘</span> Research funding</Link>
+            <Link href="/jobs"><span>♧</span> NGO jobs</Link>
+            <Link href="/remote-work"><span>⌁</span> Remote work</Link>
+            <Link href="/writing-studio"><span>✎</span> Proposal studio</Link>
+          </nav>
+          <div className="account-sidebar-foot"><span className="account-secure-dot"/> Private team workspace<br/><small>Access shared by your team</small></div>
+        </aside>
+        <div className="account-main">
+        <div id="workspace-top" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:18}}>
           <div><b>NGO Grant Finder Team</b><div style={{fontSize:12,color:"#6c7a8f"}}>Shared team workspace</div></div>
           <button style={button} onClick={()=>supabaseBrowser.auth.signOut()}>Sign out</button>
         </div>
@@ -147,27 +169,47 @@ export default function AccountPage() {
           {[{href:"/",title:"Live funding opportunities",desc:"Explore current calls and check Nigeria eligibility.",tag:"DISCOVER",icon:"⌕",color:"#e4efff"},{href:"/",title:"Funder profiles",desc:"Understand donor priorities, fit and application routes.",tag:"ASSESS",icon:"◈",color:"#e4f7ef"},{href:"/research",title:"Research funding finder",desc:"Find research grants, fellowships and academic support.",tag:"RESEARCH",icon:"⌘",color:"#f0eaff"},{href:"/jobs",title:"Southwest NGO jobs",desc:"Find relevant programme, M&E and research roles.",tag:"CAREERS",icon:"↗",color:"#fff1df"},{href:"/remote-work",title:"Remote & flexible work",desc:"Browse remote project, data and evaluation work.",tag:"WORK",icon:"⌁",color:"#e2f6f7"},{href:"/writing-studio",title:"Proposal & application studio",desc:"Prepare stronger concepts, proposals and applications.",tag:"CREATE",icon:"✎",color:"#fce9ee"}].map((x)=><Link key={x.title} href={x.href} style={{display:"block",textDecoration:"none",background:"#fff",border:"1px solid #e5ebf3",borderRadius:16,padding:18,boxShadow:"0 5px 18px rgba(22,43,75,.035)",transition:"transform .2s,box-shadow .2s"}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:17}}><span style={{width:39,height:39,borderRadius:12,background:x.color,display:"grid",placeItems:"center",fontSize:22,color:"#214c7c"}}>{x.icon}</span><span style={{fontSize:9,fontWeight:850,letterSpacing:1.2,color:"#8291a6"}}>{x.tag}</span></div><div style={{fontSize:14,fontWeight:850,color:"#1a3454",marginBottom:7}}>{x.title}</div><div style={{fontSize:11,lineHeight:1.65,color:"#718097"}}>{x.desc}</div><div style={{fontSize:11,fontWeight:800,color:"#245da8",marginTop:14}}>Open workspace <span>→</span></div></Link>)}
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:16}}>
-          <section style={panel}><h2>Organisation profile</h2><form onSubmit={saveProfile}>
+          <section id="organisation-profile" style={panel}><h2>Organisation profile</h2><form onSubmit={saveProfile}>
             <label style={label}>Organisation name<input required value={orgName} onChange={e=>setOrgName(e.target.value)} style={field}/></label>
             <label style={label}>State<input value={stateName} onChange={e=>setStateName(e.target.value)} style={field} placeholder="e.g. Kwara"/></label>
             <label style={label}>CAC registration number<input value={registration} onChange={e=>setRegistration(e.target.value)} style={field}/></label>
             <button disabled={busy} style={button}>Save profile</button>
           </form></section>
-          <section style={panel}><h2>Application tracker</h2><form onSubmit={createApplication}>
+          <section id="application-tracker" style={panel}><h2>Application tracker</h2><form onSubmit={createApplication}>
             <label style={label}>Grant / application title<input required value={appTitle} onChange={e=>setAppTitle(e.target.value)} style={field}/></label>
             <label style={label}>Status<select value={appStatus} onChange={e=>setAppStatus(e.target.value)} style={field}><option value="planning">Planning</option><option value="drafting">Drafting</option><option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="awarded">Awarded</option><option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option></select></label>
             <button disabled={busy} style={button}>Add application</button>
           </form></section>
-          <section style={panel}><h2>Private document storage</h2><p style={{fontSize:13,color:"#65748a"}}>PDF, DOC, DOCX, TXT, MD and CSV. Maximum 20 MB per file.</p><form onSubmit={uploadDocument}>
+          <section id="document-storage" style={panel}><h2>Private document storage</h2><p style={{fontSize:13,color:"#65748a"}}>PDF, DOC, DOCX, TXT, MD and CSV. Maximum 20 MB per file.</p><form onSubmit={uploadDocument}>
             <input required type="file" accept=".pdf,.doc,.docx,.txt,.md,.csv" onChange={e=>setFile(e.target.files?.[0]||null)} style={{...field,padding:9}}/>
             <button disabled={busy||!file} style={button}>Upload securely</button>
           </form></section>
         </div>
-        <section style={{...panel,marginTop:16}}><h2>Save a funding opportunity</h2><form onSubmit={saveOpportunity} style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:10,alignItems:"end"}}><label style={label}>Opportunity title<input required value={oppTitle} onChange={e=>setOppTitle(e.target.value)} style={field}/></label><label style={label}>Funder<input value={oppFunder} onChange={e=>setOppFunder(e.target.value)} style={field}/></label><label style={label}>Official HTTPS source URL<input required type="url" value={oppUrl} onChange={e=>setOppUrl(e.target.value)} style={field}/></label><button disabled={busy} style={button}>Save opportunity</button></form></section>
-        <section style={{...panel,marginTop:16}}><h2>Saved opportunities ({dashboard.saved.length})</h2>{dashboard.saved.length?dashboard.saved.map(x=><div key={x.id} style={item}><div><b>{x.opportunity?.title||"Funding opportunity"}</b><div style={{fontSize:12,color:"#68778b"}}>{x.opportunity?.funder_name||""} · {x.opportunity?.status||""}</div>{x.opportunity?.source_url&&<a href={x.opportunity.source_url} target="_blank" rel="noreferrer">Official source</a>}</div><button style={textButton} onClick={()=>removeSaved(x.id)}>Remove</button></div>):<p style={muted}>No saved opportunities yet. The save action can be used from an opportunity once linked to your account.</p>}</section>
+        <section id="save-opportunity" style={{...panel,marginTop:16}}><h2>Save a funding opportunity</h2><form onSubmit={saveOpportunity} style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:10,alignItems:"end"}}><label style={label}>Opportunity title<input required value={oppTitle} onChange={e=>setOppTitle(e.target.value)} style={field}/></label><label style={label}>Funder<input value={oppFunder} onChange={e=>setOppFunder(e.target.value)} style={field}/></label><label style={label}>Official HTTPS source URL<input required type="url" value={oppUrl} onChange={e=>setOppUrl(e.target.value)} style={field}/></label><button disabled={busy} style={button}>Save opportunity</button></form></section>
+        <section id="saved-opportunities" style={{...panel,marginTop:16}}><h2>Saved opportunities ({dashboard.saved.length})</h2>{dashboard.saved.length?dashboard.saved.map(x=><div key={x.id} style={item}><div><b>{x.opportunity?.title||"Funding opportunity"}</b><div style={{fontSize:12,color:"#68778b"}}>{x.opportunity?.funder_name||""} · {x.opportunity?.status||""}</div>{x.opportunity?.source_url&&<a href={x.opportunity.source_url} target="_blank" rel="noreferrer">Official source</a>}</div><button style={textButton} onClick={()=>removeSaved(x.id)}>Remove</button></div>):<p style={muted}>No saved opportunities yet. The save action can be used from an opportunity once linked to your account.</p>}</section>
         <section style={{...panel,marginTop:16}}><h2>Applications ({dashboard.applications.length})</h2>{dashboard.applications.length?dashboard.applications.map(x=><div key={x.id} style={item}><div><b>{x.title}</b><div style={muted}>{x.status.replaceAll("_"," ")} · {x.deadline_at?new Date(x.deadline_at).toLocaleDateString():"No deadline set"}</div></div><button style={textButton} onClick={()=>removeApplication(x.id)}>Delete</button></div>):<p style={muted}>No applications added yet.</p>}</section>
         <section style={{...panel,marginTop:16}}><h2>Documents ({dashboard.documents.length})</h2>{dashboard.documents.length?dashboard.documents.map(x=><div key={x.id} style={item}><div><b>{x.file_name}</b><div style={muted}>{Math.ceil((x.file_size_bytes||0)/1024)} KB</div></div><button style={textButton} onClick={()=>openDocument(x.id)}>Open securely</button></div>):<p style={muted}>No documents uploaded yet.</p>}</section>
-      </>}
+        </div>
+      </div>}
+      <style jsx>{`
+        .account-layout{display:flex;align-items:flex-start;gap:24px}
+        .account-sidebar{width:238px;flex:0 0 238px;position:sticky;top:18px;align-self:flex-start;min-height:calc(100vh - 72px);padding:20px 14px;background:#0b2343;border-radius:20px;color:#eaf2ff;box-shadow:0 16px 40px rgba(7,27,56,.16);box-sizing:border-box}
+        .account-brand{display:flex;align-items:center;gap:11px;padding:5px 7px 22px;color:#fff;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:1px}
+        .account-brand small{display:block;margin-top:5px;color:#9db4d1;font-size:9px;letter-spacing:1.5px}
+        .account-brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#b8f1df,#65c9c5);color:#092b3b;font-size:21px;font-weight:900}
+        .account-nav-label{padding:14px 10px 8px;color:#829bb9;font-size:9px;font-weight:900;letter-spacing:1.5px}
+        .account-nav{display:grid;gap:4px}
+        .account-nav a{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;color:#c8d7e9;text-decoration:none;font-size:12px;font-weight:650;transition:background .15s,color .15s}
+        .account-nav a span{width:19px;text-align:center;color:#8ddbc9;font-size:17px}
+        .account-nav a:hover,.account-nav a.active{background:rgba(141,219,201,.13);color:#fff}
+        .account-nav a.active{box-shadow:inset 3px 0 #8ddbc9}
+        .account-sidebar-foot{margin:24px 7px 4px;padding:13px 10px;border-top:1px solid rgba(255,255,255,.12);font-size:10px;line-height:1.8;color:#d5e3f4}
+        .account-sidebar-foot small{color:#8fa7c4}
+        .account-secure-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#74e0b4}
+        .account-main{min-width:0;flex:1}
+        @media(max-width:850px){.account-layout{display:block}.account-sidebar{position:relative;top:auto;width:100%;min-height:0;margin-bottom:20px;padding:14px}.account-brand{padding-bottom:8px}.account-nav-label{padding-top:10px}.account-nav{display:flex;overflow-x:auto;padding-bottom:5px}.account-nav a{white-space:nowrap;flex:0 0 auto}.account-explore-label,.account-sidebar-foot{display:none}.account-main{width:100%}}
+        @media(max-width:520px){.account-nav a{font-size:11px;padding:9px}.account-nav a span{font-size:15px}}
+      `}</style>
       <p style={{fontSize:12,color:"#78869a",marginTop:24}}>Personal account data is stored in the isolated grant_finder schema. Private files are delivered through short-lived signed links.</p>
     </div>
   </main>;
