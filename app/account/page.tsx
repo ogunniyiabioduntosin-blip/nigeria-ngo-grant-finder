@@ -23,7 +23,10 @@ export default function AccountPage() {
   const [stateName, setStateName] = useState("");
   const [registration, setRegistration] = useState("");
   const [appTitle, setAppTitle] = useState("");
-  const [appStatus, setAppStatus] = useState("planning");\n  const [oppTitle, setOppTitle] = useState("");\n  const [oppFunder, setOppFunder] = useState("");\n  const [oppUrl, setOppUrl] = useState("");
+  const [appStatus, setAppStatus] = useState("planning");
+  const [oppTitle, setOppTitle] = useState("");
+  const [oppFunder, setOppFunder] = useState("");
+  const [oppUrl, setOppUrl] = useState("");
   const [file, setFile] = useState<File|null>(null);
 
   useEffect(() => {
@@ -71,6 +74,16 @@ export default function AccountPage() {
     try { await invoke("application",{title:appTitle,status:appStatus}); setAppTitle(""); await load(); setMessage("Application tracker entry created."); }
     catch(e:any) { setMessage(e.message); } finally { setBusy(false); }
   }
+  async function saveOpportunity(e: React.FormEvent) {
+    e.preventDefault(); setBusy(true);
+    try {
+      await invoke("save_opportunity", {title:oppTitle, funder_name:oppFunder, source_url:oppUrl});
+      setOppTitle(""); setOppFunder(""); setOppUrl("");
+      await load(); setMessage("Funding opportunity saved to your account.");
+    } catch(e:any) { setMessage(e.message || "Unable to save opportunity."); }
+    finally { setBusy(false); }
+  }
+
   async function uploadDocument(e: React.FormEvent) {
     e.preventDefault(); if(!file) return;
     setBusy(true);
@@ -126,7 +139,8 @@ export default function AccountPage() {
             <button disabled={busy||!file} style={button}>Upload securely</button>
           </form></section>
         </div>
-        <section style={{...panel,marginTop:16}}><h2>Save a funding opportunity</h2><form onSubmit={saveOpportunity} style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:10,alignItems:"end"}}><label style={label}>Opportunity title<input required value={oppTitle} onChange={e=>setOppTitle(e.target.value)} style={field}/></label><label style={label}>Funder<input value={oppFunder} onChange={e=>setOppFunder(e.target.value)} style={field}/></label><label style={label}>Official HTTPS source URL<input required type="url" value={oppUrl} onChange={e=>setOppUrl(e.target.value)} style={field}/></label><button disabled={busy} style={button}>Save opportunity</button></form></section>\n        <section style={{...panel,marginTop:16}}><h2>Saved opportunities ({dashboard.saved.length})</h2>{dashboard.saved.length?dashboard.saved.map(x=><div key={x.id} style={item}><div><b>{x.opportunity?.title||"Funding opportunity"}</b><div style={{fontSize:12,color:"#68778b"}}>{x.opportunity?.funder_name||""} · {x.opportunity?.status||""}</div>{x.opportunity?.source_url&&<a href={x.opportunity.source_url} target="_blank" rel="noreferrer">Official source</a>}</div><button style={textButton} onClick={()=>removeSaved(x.id)}>Remove</button></div>):<p style={muted}>No saved opportunities yet. The save action can be used from an opportunity once linked to your account.</p>}</section>
+        <section style={{...panel,marginTop:16}}><h2>Save a funding opportunity</h2><form onSubmit={saveOpportunity} style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:10,alignItems:"end"}}><label style={label}>Opportunity title<input required value={oppTitle} onChange={e=>setOppTitle(e.target.value)} style={field}/></label><label style={label}>Funder<input value={oppFunder} onChange={e=>setOppFunder(e.target.value)} style={field}/></label><label style={label}>Official HTTPS source URL<input required type="url" value={oppUrl} onChange={e=>setOppUrl(e.target.value)} style={field}/></label><button disabled={busy} style={button}>Save opportunity</button></form></section>
+        <section style={{...panel,marginTop:16}}><h2>Saved opportunities ({dashboard.saved.length})</h2>{dashboard.saved.length?dashboard.saved.map(x=><div key={x.id} style={item}><div><b>{x.opportunity?.title||"Funding opportunity"}</b><div style={{fontSize:12,color:"#68778b"}}>{x.opportunity?.funder_name||""} · {x.opportunity?.status||""}</div>{x.opportunity?.source_url&&<a href={x.opportunity.source_url} target="_blank" rel="noreferrer">Official source</a>}</div><button style={textButton} onClick={()=>removeSaved(x.id)}>Remove</button></div>):<p style={muted}>No saved opportunities yet. The save action can be used from an opportunity once linked to your account.</p>}</section>
         <section style={{...panel,marginTop:16}}><h2>Applications ({dashboard.applications.length})</h2>{dashboard.applications.length?dashboard.applications.map(x=><div key={x.id} style={item}><div><b>{x.title}</b><div style={muted}>{x.status.replaceAll("_"," ")} · {x.deadline_at?new Date(x.deadline_at).toLocaleDateString():"No deadline set"}</div></div><button style={textButton} onClick={()=>removeApplication(x.id)}>Delete</button></div>):<p style={muted}>No applications added yet.</p>}</section>
         <section style={{...panel,marginTop:16}}><h2>Documents ({dashboard.documents.length})</h2>{dashboard.documents.length?dashboard.documents.map(x=><div key={x.id} style={item}><div><b>{x.file_name}</b><div style={muted}>{Math.ceil((x.file_size_bytes||0)/1024)} KB</div></div><button style={textButton} onClick={()=>openDocument(x.id)}>Open securely</button></div>):<p style={muted}>No documents uploaded yet.</p>}</section>
       </>}
