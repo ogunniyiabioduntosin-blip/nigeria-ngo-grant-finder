@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
 import Link from "next/link";
 import { supabaseBrowser } from "../../lib/supabase-browser";
 
@@ -23,7 +23,7 @@ export default function AccountPage() {
   const [stateName, setStateName] = useState("");
   const [registration, setRegistration] = useState("");
   const [appTitle, setAppTitle] = useState("");
-  const [appStatus, setAppStatus] = useState("planning");
+  const [appStatus, setAppStatus] = useState("planning");\n  const [oppTitle, setOppTitle] = useState("");\n  const [oppFunder, setOppFunder] = useState("");\n  const [oppUrl, setOppUrl] = useState("");
   const [file, setFile] = useState<File|null>(null);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function AccountPage() {
   }
   useEffect(() => { if(session) load(); }, [session]);
 
-  async function authenticate(e: React.FormEvent) {
+  async function authenticate(e: FormEvent) {
     e.preventDefault(); setBusy(true); setMessage("");
     try {
       const result = mode==="signin"
@@ -126,7 +126,7 @@ export default function AccountPage() {
             <button disabled={busy||!file} style={button}>Upload securely</button>
           </form></section>
         </div>
-        <section style={{...panel,marginTop:16}}><h2>Saved opportunities ({dashboard.saved.length})</h2>{dashboard.saved.length?dashboard.saved.map(x=><div key={x.id} style={item}><div><b>{x.opportunity?.title||"Funding opportunity"}</b><div style={{fontSize:12,color:"#68778b"}}>{x.opportunity?.funder_name||""} · {x.opportunity?.status||""}</div>{x.opportunity?.source_url&&<a href={x.opportunity.source_url} target="_blank" rel="noreferrer">Official source</a>}</div><button style={textButton} onClick={()=>removeSaved(x.id)}>Remove</button></div>):<p style={muted}>No saved opportunities yet. The save action can be used from an opportunity once linked to your account.</p>}</section>
+        <section style={{...panel,marginTop:16}}><h2>Save a funding opportunity</h2><form onSubmit={saveOpportunity} style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:10,alignItems:"end"}}><label style={label}>Opportunity title<input required value={oppTitle} onChange={e=>setOppTitle(e.target.value)} style={field}/></label><label style={label}>Funder<input value={oppFunder} onChange={e=>setOppFunder(e.target.value)} style={field}/></label><label style={label}>Official HTTPS source URL<input required type="url" value={oppUrl} onChange={e=>setOppUrl(e.target.value)} style={field}/></label><button disabled={busy} style={button}>Save opportunity</button></form></section>\n        <section style={{...panel,marginTop:16}}><h2>Saved opportunities ({dashboard.saved.length})</h2>{dashboard.saved.length?dashboard.saved.map(x=><div key={x.id} style={item}><div><b>{x.opportunity?.title||"Funding opportunity"}</b><div style={{fontSize:12,color:"#68778b"}}>{x.opportunity?.funder_name||""} · {x.opportunity?.status||""}</div>{x.opportunity?.source_url&&<a href={x.opportunity.source_url} target="_blank" rel="noreferrer">Official source</a>}</div><button style={textButton} onClick={()=>removeSaved(x.id)}>Remove</button></div>):<p style={muted}>No saved opportunities yet. The save action can be used from an opportunity once linked to your account.</p>}</section>
         <section style={{...panel,marginTop:16}}><h2>Applications ({dashboard.applications.length})</h2>{dashboard.applications.length?dashboard.applications.map(x=><div key={x.id} style={item}><div><b>{x.title}</b><div style={muted}>{x.status.replaceAll("_"," ")} · {x.deadline_at?new Date(x.deadline_at).toLocaleDateString():"No deadline set"}</div></div><button style={textButton} onClick={()=>removeApplication(x.id)}>Delete</button></div>):<p style={muted}>No applications added yet.</p>}</section>
         <section style={{...panel,marginTop:16}}><h2>Documents ({dashboard.documents.length})</h2>{dashboard.documents.length?dashboard.documents.map(x=><div key={x.id} style={item}><div><b>{x.file_name}</b><div style={muted}>{Math.ceil((x.file_size_bytes||0)/1024)} KB</div></div><button style={textButton} onClick={()=>openDocument(x.id)}>Open securely</button></div>):<p style={muted}>No documents uploaded yet.</p>}</section>
       </>}
@@ -135,7 +135,7 @@ export default function AccountPage() {
   </main>;
 }
 
-const panel:React.CSSProperties={background:"#fff",border:"1px solid #e2e8f0",borderRadius:14,padding:22,boxShadow:"0 4px 16px rgba(25,45,75,.04)"};
+const panel:CSSProperties={background:"#fff",border:"1px solid #e2e8f0",borderRadius:14,padding:22,boxShadow:"0 4px 16px rgba(25,45,75,.04)"};
 const label:React.CSSProperties={display:"block",fontSize:13,fontWeight:650,margin:"14px 0"};
 const field:React.CSSProperties={display:"block",width:"100%",boxSizing:"border-box",padding:"11px 12px",border:"1px solid #cfd8e5",borderRadius:8,marginTop:6,background:"#fff",color:"#17243a"};
 const button:React.CSSProperties={background:"#194b91",color:"#fff",border:0,borderRadius:8,padding:"11px 16px",fontWeight:700,cursor:"pointer",marginTop:10};
