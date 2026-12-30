@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -13,9 +15,30 @@ type RequestBody = {
 
 const MAX_INPUT = 80000;
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const requestWindows = new Map<string, { start: number; count: number }>();
+function digest(value: string) { return createHash("sha256").update(value).digest(); }
 
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
+  const configuredAccessCode = process.env.AI_ACCESS_CODE;
+  if (!configuredAccessCode) {
+    return Response.json({ error: "AI access is not protected yet. Add a private AI_ACCESS_CODE in Vercel Environment Variables before enabling this endpoint." }, { status: 503 });
+  }
+  const submittedAccessCode = request.headers.get("x-ai-access-code") || "";
+  if (!submittedAccessCode || !digest(submittedAccessCode).equals(digest(configuredAccessCode))) {
+    return Response.json({ error: "The AI access code is incorrect. Enter the private code configured by the app owner." }, { status: 401 });
+  }
+  const forwarded = request.headers.get("x-forwarded-for") || "unknown";
+  const clientKey = forwarded.split(",")[0].trim().slice(0, 80);
+  const now = Date.now();
+  const window = requestWindows.get(clientKey);
+  if (!window || now - window.start >= 60 * 60 * 1000) {
+    requestWindows.set(clientKey, { start: now, count: 1 });
+  } else if (window.count >= 10) {
+    return Response.json({ error: "The hourly AI request limit has been reached for this connection. Please wait before trying again." }, { status: 429 });
+  } else {
+    window.count += 1;
+  }
   if (!apiKey) {
     return Response.json(
       { error: "AI writing is not configured yet. Add GEMINI_API_KEY in the Vercel project environment variables, then redeploy." },
