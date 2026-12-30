@@ -47,3 +47,17 @@ The studio can prepare answers from the current evidence and pasted application 
 ## Cloud document synchronisation
 
 The reusable document library is currently browser-local. Cloud synchronisation is not enabled because this repository does not yet have its own authenticated cloud database/storage connection. Do not reuse another project's Supabase database for private applicant records. A dedicated backend, user authentication, private storage buckets, access policies and account recovery should be configured before enabling cross-device sync.
+
+
+## Supabase backend (Grant Finder isolation)
+
+The Grant Finder uses the existing PMF Grant Management Supabase project, but its data is isolated in a dedicated `grant_finder` Postgres schema. Its eight tables have Row Level Security enabled. The schema is exposed to PostgREST for server-side access only: `anon` and `authenticated` have no schema usage, while the privileged server role has access. PMF's existing `public` tables and policies are not altered by the Grant Finder schema setup.
+
+A private Storage bucket named `grant-finder-private` is reserved for applicant documents (20 MB maximum per file). It is not publicly accessible. The server-side health check is available at `/api/grant-finder/health`; it confirms that the server key can reach the Grant Finder schema and private bucket without returning credentials or applicant data.
+
+Required Vercel variables:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (public key only; never use a secret key in a browser variable)
+- `SUPABASE_SERVICE_ROLE_KEY` (server-only secret; never prefix with `NEXT_PUBLIC_`, expose in client components, or commit to GitHub)
+
+The service-role key bypasses RLS. Any future server API that uses it must authenticate the requesting user and enforce ownership checks on every record and document operation. The health endpoint is diagnostic only; it does not provide applicant CRUD or sign-in. Cross-device document sync and user-level application data access should not be enabled until the authenticated server routes are implemented and tested.
