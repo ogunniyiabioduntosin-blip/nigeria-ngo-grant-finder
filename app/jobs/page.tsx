@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import { ArrowLeft, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark, FlaskConical, BriefcaseBusiness, ExternalLink } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark, FlaskConical, BriefcaseBusiness, ExternalLink, GraduationCap } from "lucide-react";
 
 type Job = {
  id:string; title:string; employer:string; location:string; states:string[]; type:string; workMode:string;
