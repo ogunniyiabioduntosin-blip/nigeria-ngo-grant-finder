@@ -32,13 +32,13 @@ The Application & Proposal Studio includes an optional server-side Google Gemini
 1. Create an API key in [Google AI Studio](https://aistudio.google.com/api-keys).
 2. In Vercel, open the `nigeria-ngo-grant-finder` project.
 3. Open **Settings → Environment Variables**.
-4. Add `GEMINI_API_KEY` and paste the key as its value. Select Production (and Preview/Development if required).
+4. Add `GEMINI_API_KEY` and paste the key as its value. Add a second variable named `AI_ACCESS_CODE` and set a long private passphrase known only to you. Select Production (and Preview/Development if required) for both.
 5. Save the variable and redeploy the latest production deployment.
 6. Open **Application & Proposal Studio**, prepare a draft from selected documents, tick the data-sharing consent box, and select **Generate full draft with AI**.
 
 Optional: set `GEMINI_MODEL` to another model code that is available to your AI Studio project. The current default is `gemini-3.5-flash-lite`.
 
-The API key is read only by the server-side route at `/api/ai/draft`; do not add it to a `NEXT_PUBLIC_*` variable or commit it to GitHub. Gemini Free Tier access is not guaranteed for every Google account/project and usage is subject to changing quotas.
+The API key and private access code are read only by the server-side route at `/api/ai/draft`; do not add either to a `NEXT_PUBLIC_*` variable or commit them to GitHub. The route also applies a basic per-IP hourly request limit. This shared access code is a protective gate, not a substitute for full user accounts. Gemini Free Tier access is not guaranteed for every Google account/project and usage is subject to changing quotas.
 
 ## Application portal assistance
 
