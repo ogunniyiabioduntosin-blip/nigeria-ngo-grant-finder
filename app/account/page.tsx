@@ -13,8 +13,6 @@ type Dashboard = {
 
 export default function AccountPage() {
   const [session, setSession] = useState<any>(null);
-  const [mode, setMode] = useState<"signin"|"signup">("signin");
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,13 +53,21 @@ export default function AccountPage() {
   async function authenticate(e: FormEvent) {
     e.preventDefault(); setBusy(true); setMessage("");
     try {
-      const result = mode==="signin"
-        ? await supabaseBrowser.auth.signInWithPassword({email,password})
-        : await supabaseBrowser.auth.signUp({email,password});
-      if(result.error) throw result.error;
-      if(mode==="signup" && !result.data.session) setMessage("Account created. Check your email to confirm the address, then sign in.");
-      else setMessage("Signed in successfully.");
-    } catch(e:any) { setMessage(e.message || "Authentication failed."); }
+      const response = await fetch("/api/team-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Team sign-in failed.");
+      const { error } = await supabaseBrowser.auth.setSession({
+        access_token: result.session.access_token,
+        refresh_token: result.session.refresh_token,
+      });
+      if (error) throw error;
+      setPassword("");
+      setMessage("You are signed in to the shared team workspace.");
+    } catch(e:any) { setMessage(e.message || "Team sign-in failed."); }
     finally { setBusy(false); }
   }
   async function saveProfile(e: React.FormEvent) {
@@ -111,15 +117,14 @@ export default function AccountPage() {
       <header style={{margin:"22px 0 26px"}}><div style={{fontSize:12,fontWeight:800,letterSpacing:2,color:"#3567ae"}}>NGO GRANT FINDER</div><h1 style={{fontSize:32,margin:"8px 0"}}>Your funding workspace</h1><p style={{color:"#65748a"}}>Securely manage your organisation profile, saved opportunities, applications and supporting documents.</p></header>
       {message && <div role="status" style={{padding:13,background:"#eaf1fc",borderRadius:9,marginBottom:18}}>{message}</div>}
       {!session ? <form onSubmit={authenticate} style={panel}>
-        <h2>{mode==="signin"?"Sign in":"Create your account"}</h2>
-        <label style={label}>Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} style={field}/></label>
-        <label style={label}>Password<input required minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)} style={field}/></label>
-        <button disabled={busy} style={button}>{busy?"Please wait…":mode==="signin"?"Sign in":"Create account"}</button>
-        <p>{mode==="signin"?"New to Grant Finder?":"Already registered?"} <button type="button" onClick={()=>setMode(mode==="signin"?"signup":"signin")} style={textButton}>{mode==="signin"?"Create an account":"Sign in instead"}</button></p>
-        <small style={{color:"#69778a"}}>Use a valid email address. If email confirmation is enabled, confirm your address before signing in.</small>
+        <h2>NGO Grant Finder team access</h2>
+        <p style={{color:"#65748a",fontSize:14}}>Enter the shared password provided to your team to open the common funding workspace.</p>
+        <label style={label}>Team password<input required minLength={12} autoComplete="current-password" type="password" value={password} onChange={e=>setPassword(e.target.value)} style={field} placeholder="Enter the shared team password"/></label>
+        <button disabled={busy} style={button}>{busy?"Checking password…":"Open team workspace"}</button>
+        <small style={{color:"#69778a",display:"block",marginTop:12}}>If you do not have the team password, contact the workspace administrator.</small>
       </form> : <>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:18}}>
-          <div><b>{session.user.email}</b><div style={{fontSize:12,color:"#6c7a8f"}}>Signed-in account</div></div>
+          <div><b>NGO Grant Finder Team</b><div style={{fontSize:12,color:"#6c7a8f"}}>Shared team workspace</div></div>
           <button style={button} onClick={()=>supabaseBrowser.auth.signOut()}>Sign out</button>
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:16}}>
