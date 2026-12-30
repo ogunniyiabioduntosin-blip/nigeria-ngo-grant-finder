@@ -85,7 +85,7 @@ export default function AccountPage() {
     setBusy(true); try { await invoke("saved_opportunity",{id}); await load(); } catch(e:any) { setMessage(e.message); } finally { setBusy(false); }
   }
   async function removeApplication(id:string) {
-    setBusy(true); try { await invoke("application",{id}); await load(); } catch(e:any) { setMessage(e.message); } finally { setBusy(false); }
+    setBusy(true); try { await invoke("application_delete",{id}); await load(); } catch(e:any) { setMessage(e.message); } finally { setBusy(false); }
   }
   async function openDocument(id:string) {
     try { const data=await invoke("document_url",{id}); window.open(data.url,"_blank","noopener,noreferrer"); }
