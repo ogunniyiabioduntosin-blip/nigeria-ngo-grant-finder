@@ -23,3 +23,27 @@ Only Grants.gov is currently queried as a live API. Other sources are linked to 
 ## Official API documentation
 - https://www.grants.gov/api/api-guide
 - https://www.grants.gov/api/applicant
+
+
+## AI-assisted writing setup
+
+The Application & Proposal Studio includes an optional server-side Google Gemini integration. The default model is `gemini-3.5-flash-lite`, selected from Google's current model catalogue. Its API Free Tier currently lists free input and output tokens, subject to project eligibility and rate limits. Free-tier prompts and responses may be used by Google to improve its products; users must explicitly consent in the app and should not send confidential or unnecessary sensitive information.
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/api-keys).
+2. In Vercel, open the `nigeria-ngo-grant-finder` project.
+3. Open **Settings → Environment Variables**.
+4. Add `GEMINI_API_KEY` and paste the key as its value. Select Production (and Preview/Development if required).
+5. Save the variable and redeploy the latest production deployment.
+6. Open **Application & Proposal Studio**, prepare a draft from selected documents, tick the data-sharing consent box, and select **Generate full draft with AI**.
+
+Optional: set `GEMINI_MODEL` to another model code that is available to your AI Studio project. The current default is `gemini-3.5-flash-lite`.
+
+The API key is read only by the server-side route at `/api/ai/draft`; do not add it to a `NEXT_PUBLIC_*` variable or commit it to GitHub. Gemini Free Tier access is not guaranteed for every Google account/project and usage is subject to changing quotas.
+
+## Application portal assistance
+
+The studio can prepare answers from the current evidence and pasted application questions, open the official application URL, and copy reviewed answers. It does not log in to external portals, upload documents to third-party websites, or submit applications. The applicant must review and transfer each answer manually.
+
+## Cloud document synchronisation
+
+The reusable document library is currently browser-local. Cloud synchronisation is not enabled because this repository does not yet have its own authenticated cloud database/storage connection. Do not reuse another project's Supabase database for private applicant records. A dedicated backend, user authentication, private storage buckets, access policies and account recovery should be configured before enabling cross-device sync.
