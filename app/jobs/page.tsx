@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import { ArrowLeft, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark, FlaskConical, BriefcaseBusiness, ExternalLink, GraduationCap } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, FileSearch, Globe2, Building2, Bookmark, FlaskConical, BriefcaseBusiness, ExternalLink, GraduationCap, FileText } from "lucide-react";
 
 type Job = {
  id:string; title:string; employer:string; location:string; states:string[]; type:string; workMode:string;
@@ -57,7 +57,7 @@ export default function NgoJobsPage(){
  <a href="/research" style={navStyle}><FlaskConical size={16}/><span>Research Funding Finder</span></a>
  <a href="/jobs" className="active" style={{...navStyle,color:"#fff",background:"#203a60"}}><BriefcaseBusiness size={16}/><span>Southwest NGO Jobs</span></a>
  <a href="/remote-work" style={navStyle}><BriefcaseBusiness size={16}/><span>Remote & Flexible Work</span></a>
- <a href="/health-opportunities" style={navStyle}><GraduationCap size={16}/><span>Health Education Opportunities</span></a><a href="/writing-studio" style={nav}><FileText size={16}/><span>Application & Proposal Studio</span></a>
+ <a href="/health-opportunities" style={navStyle}><GraduationCap size={16}/><span>Health Education Opportunities</span></a><a href="/writing-studio" style={sideLink}><FileText size={16}/><span>Application & Proposal Studio</span></a>
  </nav><div className="sidefoot">Funding and career intelligence workspace.<br/>Southwest Nigeria and Kwara State · 2026</div></aside>
  <main className="main" style={{minHeight:"100vh",background:"#f5f7fb",color:"#17243a",fontFamily:"Arial,sans-serif",padding:"28px clamp(16px,4vw,56px)"}}><div style={{maxWidth:1180,margin:"0 auto"}}>
  <a href="/" style={{display:"inline-flex",alignItems:"center",gap:8,color:"#3158a5",textDecoration:"none",fontWeight:700,marginBottom:22}}><ArrowLeft size={16}/> Back to NGO Grant Finder</a>
